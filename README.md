@@ -23,6 +23,10 @@
   <img src="docs/images/hero-detection.png" alt="균열·결함 탐지 결과 예시" width="90%">
   <br><em>사진 업로드 → 6종 결함 탐지 → 위험도 평가 → 안전점검 보고서 자동 생성</em>
 </p>
+<img width="2560" height="1920" alt="tile_verify_샘플검증" src="https://github.com/user-attachments/assets/54b24187-666c-46a2-9e63-ba3f4a1964ff" />
+
+<img width="492" height="702" alt="image" src="https://github.com/user-attachments/assets/f3253c2f-5871-48fd-a42a-45772397414f" /><img width="492" height="702" alt="image" src="https://github.com/user-attachments/assets/1bd9bed6-706b-45b1-a73d-a0ce308997c1" />
+
 
 ---
 
