@@ -24,6 +24,8 @@
 </p>
 <img width="2560" height="1920" alt="tile_verify_샘플검증" src="https://github.com/user-attachments/assets/54b24187-666c-46a2-9e63-ba3f4a1964ff" />
 
+<img width="1167" height="644" alt="image" src="https://github.com/user-attachments/assets/19530e0c-cb41-43b9-aeff-621506eced73" />
+
 <img width="492" height="702" alt="image" src="https://github.com/user-attachments/assets/f3253c2f-5871-48fd-a42a-45772397414f" /><img width="492" height="702" alt="image" src="https://github.com/user-attachments/assets/1bd9bed6-706b-45b1-a73d-a0ce308997c1" />
 
 
