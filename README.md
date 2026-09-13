@@ -14,7 +14,7 @@
 ![Upstage](https://img.shields.io/badge/Upstage_Solar-6E4AFF?style=flat)
 
 <!-- 있는 것만 남기고 나머지는 삭제하세요 -->
-**[📹 시연 영상]( ) · [📄 발표자료]( ) · [📘 아키텍처 설계](앱_아키텍처_설계.md)**
+**[📹 시연 영상]( ) · [📄 발표자료](https://drive.google.com/file/d/1ScRvlNzDV_283su8yJMfjEn67vX7BNAa/view?usp=sharing) · [📘 아키텍처 설계](앱_아키텍처_설계.md)**
 
 </div>
 
