@@ -1,6 +1,58 @@
-# AI 시설물 균열 안전점검 시스템
+<div align="center">
 
-콘크리트 구조물의 균열 및 결함을 AI로 탐지하고, 위험도를 자동 평가하여 안전점검 보고서를 생성하는 Streamlit 웹 애플리케이션입니다.
+# 🏢 AI 시설물 균열 안전점검 시스템
+
+**YOLOv8 + Claude Vision 기반 콘크리트 구조물 결함 탐지 & 안전점검 보고서 자동 생성**
+
+사진을 올리면 균열·결함을 탐지하고, 위험도를 자동 평가한 뒤, RAG 기반 안전점검 보고서를 생성합니다.
+
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat&logo=python&logoColor=white)
+![YOLOv8](https://img.shields.io/badge/YOLOv8-00FFFF?style=flat&logo=yolo&logoColor=black)
+![Claude](https://img.shields.io/badge/Claude_Vision-D97757?style=flat&logo=anthropic&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white)
+![ChromaDB](https://img.shields.io/badge/ChromaDB_RAG-FFB000?style=flat)
+![Upstage](https://img.shields.io/badge/Upstage_Solar-6E4AFF?style=flat)
+
+<!-- 있는 것만 남기고 나머지는 삭제하세요 -->
+**[📹 시연 영상]( ) · [📄 발표자료]( ) · [📘 아키텍처 설계](앱_아키텍처_설계.md)**
+
+</div>
+
+<!-- ▼ 히어로 이미지: 탐지 결과 화면 1장 (원본 → 결함 박스 표시된 결과) -->
+<p align="center">
+  <img src="docs/images/hero-detection.png" alt="균열·결함 탐지 결과 예시" width="90%">
+  <br><em>사진 업로드 → 6종 결함 탐지 → 위험도 평가 → 안전점검 보고서 자동 생성</em>
+</p>
+
+---
+
+## 프로젝트 개요
+
+|  |  |
+|---|---|
+| **한 줄 소개** | 콘크리트 구조물 사진에서 결함을 탐지하고 안전점검 보고서를 자동 생성하는 AI 시스템 |
+| **기간** | [ 2026.07 ~ 08 ] |
+| **인원 · 역할** | [개인 프로젝트 (탐지 파이프라인·RAG·보고서 생성 전 과정 구현)] |
+| **핵심 기술** | YOLOv8 (탐지·세그멘테이션) · Claude Vision (트리아지) · Rule Engine · RAG(ChromaDB + Solar) · Claude LLM (보고서) |
+
+---
+
+## 파이프라인
+
+```mermaid
+flowchart TD
+    IN["구조물 사진 업로드"] --> TRI["1차 비전 트리아지<br/>Claude Vision"]
+    TRI -->|"원거리·오탐 의심"| ROI["ROI 추출<br/>결함 영역만 크롭"]
+    TRI -->|"근접"| DET
+    ROI --> DET["결함 탐지<br/>YOLOv8 (타일링 추론)"]
+    DET --> SEG["균열 세그멘테이션<br/>(선택)"]
+    SEG --> RULE["위험도 평가<br/>Rule Engine"]
+    RULE --> RAG["안전기준 검색<br/>RAG · ChromaDB"]
+    RAG --> REP["보고서 생성<br/>Claude LLM (7섹션)"]
+    REP --> PDF["PDF 내보내기<br/>한글 지원"]
+```
+
+---
 
 ## 주요 기능
 
@@ -28,6 +80,12 @@
 ### 5. RAG (Retrieval-Augmented Generation)
 - **안전기준 검색**: ChromaDB + Solar 임베딩
 - **문서 인용**: 법령, 설계기준, 세부지침 등 출처 명시
+
+<!-- ▼ 결과 예시 스크린샷 2장 (탐지 결과 + 생성된 보고서 PDF) -->
+<p align="center">
+  <img src="docs/images/result-detection.png" alt="결함 탐지 + 위험도 등급 결과" width="45%">
+  <img src="docs/images/result-report.png"    alt="자동 생성된 안전점검 보고서(PDF)" width="45%">
+</p>
 
 ## 설치
 
@@ -144,7 +202,7 @@ crack_detection/
 
 ## 기여자
 
-- 이호민 (201933505)
+- 이호민
 
 ## 참고 문서
 
